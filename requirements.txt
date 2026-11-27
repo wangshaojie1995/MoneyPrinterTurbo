@@ -1,26 +1,33 @@
-requests~=2.31.0
-moviepy~=2.0.0.dev2
-openai~=1.13.3
-faster-whisper~=1.0.1
-edge_tts~=6.1.10
-uvicorn~=0.27.1
-fastapi~=0.110.0
-tomli~=2.0.1
-streamlit~=1.33.0
-loguru~=0.7.2
-aiohttp~=3.9.3
-urllib3~=2.2.1
-pillow~=10.3.0
-pydantic~=2.6.3
-g4f~=0.3.0.4
-dashscope~=1.15.0
-google.generativeai~=0.4.1
-python-multipart~=0.0.9
-redis==5.0.3
-# if you use pillow~=10.3.0, you will get "PIL.Image' has no attribute 'ANTIALIAS'" error when resize video
-# please install opencv-python to fix "PIL.Image' has no attribute 'ANTIALIAS'" error
-opencv-python~=4.9.0.80
-# for azure speech
-# https://techcommunity.microsoft.com/t5/ai-azure-ai-services-blog/9-more-realistic-ai-voices-for-conversations-now-generally/ba-p/4099471
-azure-cognitiveservices-speech~=1.37.0
-git-changelog~=2.5.2
+# Keep legacy pip install support; primary deps moved to pyproject.toml / uv.lock.
+# For patched Pillow despite MoviePy's cap, use:
+# uv pip install --overrides requirements-security.txt -r requirements.txt
+moviepy==2.2.1
+streamlit==1.66.1
+starlette==1.3.1
+streamlit-tour==1.1.0
+edge_tts==7.3.1
+fastapi==0.136.3
+uvicorn==0.32.1
+openai==2.24.0
+faster-whisper==1.1.0
+# faster-whisper passes metadata_errors to av.open(), which PyAV 19 removed
+av<19
+toml==0.10.2
+imageio-ffmpeg==0.6.0
+loguru==0.7.3
+google-genai==2.11.0
+dashscope==1.20.14
+azure-cognitiveservices-speech==1.41.1
+redis==5.2.0
+python-multipart==0.0.30
+pyyaml==6.0.3
+requests==2.33.1
+PyJWT[crypto]>=2.10.1,<3
+filelock>=4.2.1,<5
+packaging==24.2
+socksio==1.0.0
+pydub==0.25.1
+audioop-lts==0.2.2; python_version >= "3.13"
+litellm==1.103.1
+# Arabic-script subtitle shaping (HarfBuzz + FreeType wheels, no system libraries)
+khatt[video]==0.4.0
